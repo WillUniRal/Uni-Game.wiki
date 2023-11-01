@@ -1,6 +1,6 @@
-# The [Humanoid](Assets/Scripts/Humanoid/Humanoid.cs) class 
-[Humanoid](Assets/Scripts/Humanoid/Humanoid.cs) is our base class and works like an entity for every human like object. Humanoids can move jump and they have health
-# [Player](Assets/Scripts/Humanoid/Player.cs)
+# The [Humanoid](https://github.com/WillUniRal/Uni-Game/blob/main/Assets/Scripts/Humanoid/Humanoid.cs) class 
+[Humanoid](https://github.com/WillUniRal/Uni-Game/blob/main/Assets/Scripts/Humanoid/Humanoid.cs) is our base class and works like an entity for every human like object. Humanoids can move jump and they have health
+# [Player](https://github.com/WillUniRal/Uni-Game/blob/main/Assets/Scripts/Humanoid/Player.cs)
 The `Player` class is a derived class from the `Humanoid` base class. It represents a player in the game.
 ## Features
  - **Death**: The player can experience death in the game, which triggers specific actions and messages.
@@ -43,7 +43,7 @@ private void FixedUpdate()
     );
 }
 ```
-# [Enemy](Assets/Scripts/Humanoid/Enemy.cs) Class
+# [Enemy](https://github.com/WillUniRal/Uni-Game/blob/main/Assets/Scripts/Humanoid/Enemy.cs) Class
 
 The `Enemy` class is a derived class from the `Humanoid` base class. It represents non-player characters (enemies) in the game and defines their behavior and characteristics like waypoints.
 
