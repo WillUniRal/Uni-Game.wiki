@@ -8,10 +8,9 @@ The `WayPoints` class is a custom serializable class designed to represent waypo
 - **speed**: The speed at which the object will move to that position.
 - **waitTime**: The duration the object will wait at that position.
 
-### Constructors
+### Constructor
 
-- **WayPoints(Vector3 defaultt, float spd, float wait)**: A constructor that initializes the `WayPoints` instance with a default position, speed, and wait time.
-- **WayPoints()**: A default constructor.
+- **WayPoints(Vector3 defaultt, float spd, float wait)**: A constructor that initializes the `WayPoints` instance with a default position, speed, and wait time. 
 
 ### Methods
 
