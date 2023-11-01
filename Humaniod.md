@@ -1,8 +1,9 @@
 # The [Humanoid](Assets/Scripts/Humanoid/Humanoid.cs) class 
 [Humanoid](Assets/Scripts/Humanoid/Humanoid.cs) is our base class and works like an entity for every human like object. Humanoids can move jump and they have health
 # [Player](Assets/Scripts/Humanoid/Player.cs)
-[The Player](Assets/Scripts/Humanoid/Player.cs) Is based off Humanoid and has a camera attached, it is moved with A and D, It can die and shoot its gun.
-## Death
+The `Player` class is a derived class from the `Humanoid` base class. It represents a player in the game.
+## Features
+ - **Death**: The player can experience death in the game, which triggers specific actions and messages.
 ```cs
 private void Die() {
      deathstatus.SetActive(true);
@@ -10,7 +11,7 @@ private void Die() {
      // You can add more game over logic here, such as restarting the level or ending the game.
 }
 ```
-## Gun
+ - **Gun**: The player can interact with a gun in the game. The `Player` class provides methods for picking up and shooting the gun.
 ```cs
 // Method to pick up the gun
 private void PickUpGun()
@@ -25,7 +26,7 @@ private void Shoot()
      gun.Shoot(); // Call the Shoot method in the Gun script
 }
 ```
-## Camera
+ - **Camera**: The Player class includes a camera that follows the player's movement.
 ```cs
 private void FixedUpdate()
 { 
@@ -44,7 +45,7 @@ private void FixedUpdate()
 ```
 # [Enemy](Assets/Scripts/Humanoid/Enemy.cs) Class
 
-The `Enemy` class is a derived class from the `Humanoid` base class. It represents non-player characters (enemies) in your game and defines their behavior and characteristics.
+The `Enemy` class is a derived class from the `Humanoid` base class. It represents non-player characters (enemies) in the game and defines their behavior and characteristics like waypoints.
 
 ## Features
 
