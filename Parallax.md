@@ -1,4 +1,4 @@
-# Parallax Class
+# [Parallax](https://github.com/WillUniRal/Uni-Game/blob/main/Assets/Scripts/Environment/Parallax.cs) Class
 
 The `Parallax` class is designed to create parallax scrolling backgrounds. It allows you to define and manage multiple background layers with varying speeds, creating the illusion of depth and movement. 
 
