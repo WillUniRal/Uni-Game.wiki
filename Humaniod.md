@@ -1,5 +1,5 @@
 # The [Humanoid](https://github.com/WillUniRal/Uni-Game/blob/main/Assets/Scripts/Humanoid/Humanoid.cs) class 
-The `Humanoid`` class is our base class and works like an entity for every human like object. Humanoids can move jump and they have health
+The `Humanoid` class is our base class and works like an entity for every human like object. Humanoids can move jump and they have health
 ## Features
  - **Movement**: The `Humanoid` class provides a method to move the humanoid character horizontally.
 ```csharp
