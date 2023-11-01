@@ -1,5 +1,27 @@
 # The [Humanoid](https://github.com/WillUniRal/Uni-Game/blob/main/Assets/Scripts/Humanoid/Humanoid.cs) class 
-[Humanoid](https://github.com/WillUniRal/Uni-Game/blob/main/Assets/Scripts/Humanoid/Humanoid.cs) is our base class and works like an entity for every human like object. Humanoids can move jump and they have health
+The `Humanoid`` class is our base class and works like an entity for every human like object. Humanoids can move jump and they have health
+## Features
+ - **Movement**: The `Humanoid` class provides a method to move the humanoid character horizontally.
+```csharp
+public void Move(int amount) {
+    rb.velocity = new Vector2(speed * amount, rb.velocity.y);
+    if (amount == 0) return;
+    transform.localScale = new Vector3(
+        startScale.x * Math.Sign(amount),
+        transform.localScale.y,
+        transform.localScale.z
+    );
+}
+```
+ - **Jumping**: The `Humanoid` class includes a method for making the humanoid character jump, with a cooldown period.
+```cs
+public void Jump() {
+    if (!Grounded() || JumpCooldown) return;
+
+    rb.AddForceY(jumpForce);
+    JumpCooldown = true;
+}
+```
 # [Player](https://github.com/WillUniRal/Uni-Game/blob/main/Assets/Scripts/Humanoid/Player.cs)
 The `Player` class is a derived class from the `Humanoid` base class. It represents a player in the game.
 ## Features
@@ -8,7 +30,7 @@ The `Player` class is a derived class from the `Humanoid` base class. It represe
 private void Die() {
      deathstatus.SetActive(true);
      Debug.Log("You Died");
-     // You can add more game over logic here, such as restarting the level or ending the game.
+     // More game logic here
 }
 ```
  - **Gun**: The player can interact with a gun in the game. The `Player` class provides methods for picking up and shooting the gun.
