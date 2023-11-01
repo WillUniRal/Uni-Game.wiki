@@ -1,8 +1,8 @@
 # [Parallax](https://github.com/WillUniRal/Uni-Game/blob/main/Assets/Scripts/Environment/Parallax.cs) Class
 
-The `Parallax` class is designed to create parallax scrolling backgrounds. It allows you to define and manage multiple background layers with varying speeds, creating the illusion of depth and movement. 
+The `Parallax` class is designed to create scrolling backgrounds. It allows you to define and manage multiple background layers with differing speeds, creating the illusion of depth. 
 
-- **Bgs**: an array of `Background` objects representing the background layers with their respective speeds and GameObjects.
+- **Bgs**: an array of `Background` objects that represents background layers with their respective speeds and GameObjects.
 ```cs
  [SerializeField] private Background[] bgs = new Background[1];
 ```
@@ -41,7 +41,7 @@ public void SetBounds()
 }
 ```
 
-- **MoveBg(Transform parent)**: Updates the background position based on the parent's position and the background's speed. It also handles boundary checks to ensure the camera doesn't see the edges of the background.
+- **MoveBg()**: Updates the background position based on the parent's position and the speed. It handles boundary checks to ensure the camera doesn't see the edges of the background.
 
 ```csharp
 public void MoveBg(Transform parent)
