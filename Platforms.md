@@ -1,4 +1,4 @@
-# MovingPlatform Class
+# [MovingPlatform](https://github.com/WillUniRal/Uni-Game/blob/main/Assets/Scripts/MovingPlatformEditor.cs) Class
 
 The `MovingPlatform` class is a versatile script for creating moving platforms with adjustable physics properties and connectors. It provides a way to define a path for the platform to follow, handle player interactions, and visualize the platform's connections in the Unity editor. The script offers flexibility for creating complex platform movement behaviors.
 
@@ -224,3 +224,34 @@ private Vector3 Vector3Multiply(Vector3 a, Vector3 b)
     );
 }
 ```
+# [PlatformEditor](https://github.com/WillUniRal/Uni-Game/blob/main/Assets/Scripts/MovingPlatformEditor.cs) Class
+
+The `PlatformEditor` class is a custom editor script in Unity designed for the `MovingPlatform` component. It extends the functionality of the Unity Inspector by providing additional options to manipulate the `MovingPlatform` properties.
+
+## Editor Functions
+
+### `OnInspectorGUI`
+
+The `OnInspectorGUI` function is called when the `MovingPlatform` component is selected in the Unity Inspector. It extends the default Inspector GUI by adding custom buttons and functionality.
+
+```csharp
+public override void OnInspectorGUI()
+{
+    base.OnInspectorGUI();
+
+    MovingPlatform plt = (MovingPlatform)target;
+
+    // Initiate the offset
+    if (GUILayout.Button("Generate connections")) plt.InstantiateConnectors();
+    // Set the offset if there are four points
+    if (plt.points != null && plt.points.Length == 2) plt.SetConnectors();
+}
+```
+
+- The `Generate connections` button allows you to create connectors and connections for the `MovingPlatform` component.
+- The script checks if there are two points and allows you to set the offset for the connectors.
+
+The `PlatformEditor` class enhances the functionality of the `MovingPlatform` component by providing a custom Inspector interface with additional options for creating connections and setting offsets.
+
+Please note that the class is conditionally compiled for the Unity Editor (`#if UNITY_EDITOR`). It is only active in the editor environment.
+
