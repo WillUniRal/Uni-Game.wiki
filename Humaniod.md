@@ -42,3 +42,98 @@ private void FixedUpdate()
     );
 }
 ```
+# [Enemy](Assets/Scripts/Humanoid/Enemy.cs) Class
+
+The `Enemy` class is a derived class from the `Humanoid` base class. It represents non-player characters (enemies) in your game and defines their behavior and characteristics.
+
+## Features
+
+- **Target**: The `target` is used for path following, and it can be set to the player, waypoints, or other objects.
+
+    ```csharp
+    public void SetTarget(Transform newTarget)
+    {
+        target = newTarget;
+    }
+    ```
+
+- **Jumping**: Enemies have the ability to jump to avoid obstacles. They have a jump cooldown timer with customizable intervals.
+
+    ```csharp
+    private float jumpCooldownTimer = 0.0f; // Cooldown timer for jumping
+    private float jumpIntervalMin = 1.0f; // Minimum time interval for jumping
+    private float jumpIntervalMax = 5.0f; // Maximum time interval for jumping
+
+    // Handle jumping at random intervals
+    private void HandleJumping()
+    {
+        // Check if the jump cooldown timer has expired
+        if (Time.time >= jumpCooldownTimer)
+        {
+            Jump(); // Perform a jump
+            jumpCooldownTimer = Time.time + UnityEngine.Random.Range(jumpIntervalMin, jumpIntervalMax); // Set a new jump cooldown timer
+        }
+    }
+    ```
+
+- **Obstacle Detection**: Enemies can detect obstacles in front of them to make decisions on movement and jumping.
+
+    ```csharp
+    private float obstacleDetectionDistance = 1.0f; // Distance to detect obstacles
+
+    private bool IsObstacleInFront()
+    {
+        // Cast a ray in the forward direction to detect obstacles
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.right * transform.localScale.x, obstacleDetectionDistance);
+
+        // If an obstacle is detected, return true; otherwise, return false
+        return hit.collider != null;
+    }
+    ```
+
+- **Waypoints**: Enemies can follow a predefined path using waypoints for their AI movement.
+
+    ```csharp
+    private WayPoints[] wayPoints = new WayPoints[1]; // Waypoints for its AI to move
+    private int wayPointPos = 0;
+
+    private void FollowPath()
+    {
+        int thisPos = (wayPointPos + 1) % wayPoints.Length;
+
+        // Calculate direction to the target
+        Vector3 directionNotNormalized = wayPoints[thisPos].pos() - transform.position;
+        Vector3 direction = directionNotNormalized.normalized;
+
+        // Move left or right using the base class's "Move" method
+        Move(Math.Sign(direction.x));
+
+        if (Math.Sqrt(Math.Pow(directionNotNormalized.x, 2)) < Time.deltaTime * speed * 4) wayPointPos++;
+    }
+    ```
+
+- **Attack**: Enemies have an attack mechanism with customizable damage and cooldown settings.
+
+    ```csharp
+    private int attackDamage = 10; // Damage dealt by the enemy (10 HP)
+    private float attackCooldown = 2.0f; // Cooldown between attacks (2 seconds)
+    private float lastAttackTime = 0.0f; // Time of the last attack 
+
+    // Implement the attack method
+    private void Attack()
+    {
+        // Check if the cooldown time has passed since the last attack
+        if (Time.time - lastAttackTime >= attackCooldown)
+        {
+            // Perform the attack
+            // You can add logic to instantiate or activate the enemy's weapon here
+            if (weapon != null)
+            {
+                // Add code to activate the weapon or apply damage to the player
+                // For example, weapon.SetActive(true);
+                target.GetComponent<Player>().TakeDamage(attackDamage);
+            }
+            lastAttackTime = Time.time; // Update the last attack time
+        }
+    }
+    ```
