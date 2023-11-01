@@ -1,6 +1,6 @@
 # Welcome to our Wiki!
 
-Welcome to the wiki, your resource for exploring the inner workings and structure of our code. Here, you'll find documentation that describes the properties, methods, classes, and components in certain parts of the game.
+Welcome to the wiki, a resource for exploring the inner workings and structure of our code. Here, you'll find documentation that describes the properties, methods, classes, and components in certain parts of the game.
 
 ## About The Game
 The Game Is set in ancient Egypt and you need to escape the Pyramid by dodging enemy bullets and traversing through difficult gameplay. This consists of Moving platforms, skeletons and difficult jumps.
