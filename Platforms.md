@@ -226,7 +226,7 @@ private Vector3 Vector3Multiply(Vector3 a, Vector3 b)
 ```
 # [PlatformEditor](https://github.com/WillUniRal/Uni-Game/blob/main/Assets/Scripts/MovingPlatformEditor.cs) Class
 
-The `PlatformEditor` class is a custom editor script in Unity designed for the `MovingPlatform` component. It extends the functionality of the Unity Inspector by providing additional options to manipulate the `MovingPlatform` properties.
+The `PlatformEditor` class is a custom editor script designed for the `MovingPlatform` component. It extends the functionality of the Unity Inspector by providing additional options to manipulate the `MovingPlatform` properties.
 
 ## Editor Functions
 
